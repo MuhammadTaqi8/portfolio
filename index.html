@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Syed Muhammad Taqi - Midweight Web Engineer crafting the future of web. Experienced in React, Next.js, TypeScript, and more. Available for hire.">
+    <title>Syed Muhammad Taqi | Midweight Web Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0f0f1e;
+            --dark-surface: #1a1a2e;
+            --dark-card: #16213e;
+            --primary-cyan: #00d4ff;
+            --primary-purple: #9d4edd;
+            --accent-pink: #ff006e;
+            --accent-orange: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #a8a8c0;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            cursor: default; /* Changed from none to default for better compatibility; custom cursor handles it */
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, border-color 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        .cursor.hover {
+            transform: scale(1.5);
+            border-color: var(--accent-pink);
+        }
+
+        /* Background Animation */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(15, 15, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(15, 15, 30, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            opacity: 1;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            color: var(--text-primary);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-cyan);
+            border: 2px solid var(--primary-cyan);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-cyan);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+            border-color: var(--primary-cyan);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: all 0.4s ease;
+        }
+
+        .about-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(157, 68, 237, 0.2);
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            padding: 0.75rem 1.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--primary-cyan);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--primary-cyan);
+            color: var(--dark-bg);
+            transform: translateY(-3px) rotateZ(5deg);
+        }
+
+        /* Bento Grid for Projects */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 300px);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; /* Changed to pointer for better UX */
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 68, 237, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 212, 255, 0.3);
+            border-color: var(--primary-cyan);
+        }
+
+        .project-card.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .project-card.medium {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .project-card.small {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .project-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .project-impact {
+            font-size: 0.95rem;
+            color: var(--primary-cyan);
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            max-width: 1000px;
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-cyan), var(--primary-purple));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .timeline-item.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(157, 68, 237, 0.3);
+            border-color: var(--primary-purple);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--primary-cyan);
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            font-size: 1.1rem;
+            color: var(--primary-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-achievements {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-achievements li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .timeline-achievements li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-cyan);
+            font-weight: 700;
+        }
+
+        .timeline-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-tech-tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--primary-cyan);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--primary-cyan);
+        }
+
+        /* Skill Constellation */
+        .constellation-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin-top: 4rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        #skillCanvas {
+            width: 100%;
+            height: 100%;
+            cursor: pointer; /* Changed for better UX */
+        }
+
+        .skill-node {
+            position: absolute;
+            padding: 1rem 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .skill-node:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(157, 68, 237, 0.3));
+            border-color: var(--primary-cyan);
+            transform: scale(1.2);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+            z-index: 20;
+        }
+
+        .skill-node.highlighted {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+        }
+
+        /* Tech Stack Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .tech-category {
+            text-align: center;
+        }
+
+        .tech-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .tech-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tech-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer; /* Changed for better UX */
+        }
+
+        .tech-item:hover {
+            transform: scale(1.1) rotateY(10deg);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(157, 68, 237, 0.2));
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-carousel {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 4rem;
+        }
+
+        .testimonials-track {
+            overflow: hidden;
+            border-radius: 25px;
+        }
+
+        .testimonials-wrapper {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 3rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer; /* Changed for better UX */
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-cyan);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid transparent;
+            cursor: pointer; /* Changed for better UX */
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary-cyan);
+            box-shadow: 0 0 15px var(--primary-cyan);
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 70px rgba(255, 0, 110, 0.2);
+            border-color: var(--accent-pink);
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            color: var(--primary-cyan);
+            font-size: 0.9rem;
+        }
+
+        /* Project Modal */
+        .project-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--dark-surface);
+            border: 2px solid var(--glass-border);
+            border-radius: 30px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .project-modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer; /* Changed for better UX */
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .modal-close:hover {
+            background: var(--accent-pink);
+            border-color: var(--accent-pink);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-highlights {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-highlights li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-highlights li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-cyan);
+            font-weight: 700;
+        }
+
+        .modal-impact {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 68, 237, 0.1));
+            border: 2px solid var(--primary-cyan);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .modal-impact-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-cyan);
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 1.25rem 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer; /* Changed for better UX */
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.4);
+            border-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 8rem;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer; /* Changed for better UX */
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .scroll-top svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Animations for scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .project-card.large,
+            .project-card.medium,
+            .project-card.small {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                padding: 2rem;
+            }
+
+            .constellation-container {
+                height: 400px;
+            }
+
+            .testimonials-carousel {
+                padding: 0 3rem;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                display: none; /* Consider adding a hamburger menu for mobile */
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .constellation-container {
+                height: 300px;
+            }
+
+            .skill-node {
+                font-size: 0.75rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .testimonials-carousel {
+                padding: 0 2.5rem;
+            }
+
+            .testimonial-slide {
+                padding: 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+
+            .modal-title {
+                font-size: 1.75rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* New Enhancements for Hiring Managers */
+        /* Add subtle animations and better accessibility */
+        :focus-visible {
+            outline: 2px solid var(--primary-cyan);
+            outline-offset: 2px;
+        }
+
+        /* Improve button accessibility */
+        .btn, .contact-link, .carousel-btn, .modal-close {
+            cursor: pointer;
+        }
+
+        /* Add resume download in hero */
+        .resume-btn {
+            margin-top: 2rem;
+        }
+
+        /* Project screenshots (placeholder styles - add real images) */
+        .project-screenshot {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Modal enhancements */
+        .modal-screenshot {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">SMT</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#tech">Tech</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Syed Muhammad Taqi</h1>
+                <h2>Midweight Web Engineer</h2>
+                <p>I craft digital experiences that matter - combining cutting-edge technologies with elegant design and real-world impact. Specializing in scalable web applications that drive business growth.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                </div>
+                <div class="resume-btn">
+                    <a href="/path/to/your-resume.pdf" download class="btn btn-outline">Download Resume</a> <!-- Add real resume link -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section>
+        <div class="container">
+            <div class="stats-grid reveal">
+                <div class="stat-card">
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">Users Impacted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">60%</div>
+                    <div class="stat-label">Performance Gain</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">25%</div>
+                    <div class="stat-label">Latency Reduction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">40%</div>
+                    <div class="stat-label">Engagement Boost</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title reveal">About Me</h2>
+            <div class="about-content reveal">
+                <p>Full Stack Developer with 4+ years building scalable automation platforms and SaaS applications. Expert in Node.js, Python, React, and cloud infrastructure. Proven expertise designing RESTful APIs, implementing queue-based task processing, and building secure authentication systems. Strong experience with AWS/GCP deployment, Redis message queuing, and database optimization. Passionate about building automation workflows that solve complex business problems while maintaining security and performance.</p>
+                <div class="tech-badges">
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">APIs</span>
+                    <span class="tech-badge">Webhooks</span>
+                    <span class="tech-badge">AWS</span>
+                    <span class="tech-badge">Redis</span>
+                    <span class="tech-badge">RabbitMQ</span>
+                    <span class="tech-badge">Authentication</span>
+                    <span class="tech-badge">Web Automation</span>
+                    <span class="tech-badge">SaaS</span>
+                    <span class="tech-badge">DevOps</span>
+                    <span class="tech-badge">Scalability</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Bento Grid) -->
+    <!-- <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Key Projects</h2>
+            <p class="section-subtitle reveal">Showcasing impactful solutions with quantifiable results</p>
+            <div class="bento-grid reveal">
+                <div class="project-card large">
+                    <div class="project-content">
+                        <img src="https://lh3.googleusercontent.com/fveBlt_3ohB5AnwuIfyTylzJk39JSXdAWYjqXSmrlJOvxln7WfuSJed9eEOP3BAlYcHT2gpXDBLt-Fm-Tiu7hCLk-T72izyR9Fcxf4qTjFn-72lgtC4PtE9V_SN4OMwoef3DnAEwUuzZXqjMMSvgiro" alt="B2B Automation Platform Screenshot" class="project-screenshot">
+                        <h3 class="project-title">B2B Automation Platform</h3>
+                        <p class="project-description">Node.js backend with queue processing, React dashboard, PostgreSQL, AWS deployment, OAuth authentication.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">PostgreSQL</span>
+                            <span class="project-tag">AWS</span>
+                            <span class="project-tag">OAuth</span>
+                        </div>
+                        <p class="project-impact">💡 Scalable automation handling high-volume task processing</p>
+                    </div>
+                </div>
+                <div class="project-card medium">
+                    <div class="project-content">
+                        <img src="https://www.geckoboard.com/uploads/SaaS-dashboard-example.png" alt="SaaS Analytics Engine Screenshot" class="project-screenshot">
+                        <h3 class="project-title">SaaS Analytics Engine</h3>
+                        <p class="project-description">Python microservices, RESTful APIs, Redis caching, MongoDB aggregation, real-time dashboards.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">RESTful APIs</span>
+                            <span class="project-tag">Redis</span>
+                            <span class="project-tag">MongoDB</span>
+                        </div>
+                        <p class="project-impact">💡 Efficient analytics with real-time insights</p>
+                    </div>
+                </div>
+                <div class="project-card medium">
+                    <div class="project-content">
+                        <img src="https://www.lemlist.com/wp-content/uploads/2024/09/657c7c1a7e1a5ca9f9c07737_FH-ezoxZ2SvsPaDJy7UKt_U9yrckrlKO6UZckRwj4N4OzKYFQdAwXLsmMQ7_Q3VvwZo2G0tVUtN1W5zBOGb_LgeD6f_5yPlS5SjKUdOJWl31o-dSX35k7RzWjRUzPe98mvGl_XEKm_RJo3fppJ8IMhY.png" alt="Outreach Automation Tool Screenshot" class="project-screenshot">
+                        <h3 class="project-title">Outreach Automation Tool</h3>
+                        <p class="project-description">Webhook integrations, workflow scheduling, rate limiting, user analytics, RabbitMQ messaging.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Webhooks</span>
+                            <span class="project-tag">RabbitMQ</span>
+                            <span class="project-tag">Scheduling</span>
+                            <span class="project-tag">Analytics</span>
+                        </div>
+                        <p class="project-impact">💡 Automated outreach with safety mechanisms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+
+     <!-- Projects Section (Bento Grid) - Dynamically Generated from JS -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Key Projects</h2>
+            <p class="section-subtitle reveal">Showcasing impactful solutions with quantifiable results</p>
+            <div class="bento-grid reveal" id="projectsGrid">
+                <!-- Projects will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // Project Data - Single Source of Truth
+    const projectData = [
+        {
+            title: 'B2B Automation Platform',
+            screenshot: 'https://lh3.googleusercontent.com/fveBlt_3ohB5AnwuIfyTylzJk39JSXdAWYjqXSmrlJOvxln7WfuSJed9eEOP3BAlYcHT2gpXDBLt-Fm-Tiu7hCLk-T72izyR9Fcxf4qTjFn-72lgtC4PtE9V_SN4OMwoef3DnAEwUuzZXqjMMSvgiro',
+            description: 'Node.js backend with queue processing, React dashboard, PostgreSQL, AWS deployment, OAuth authentication.',
+            highlights: [
+                'Scalable backend architecture for high-volume task processing',
+                'RESTful APIs with rate limiting and security protocols',
+                'Queue-based processing using Redis',
+                'Intuitive React dashboards for management and analytics',
+                'Secure authentication with OAuth'
+            ],
+            tags: ['Node.js', 'React', 'PostgreSQL', 'AWS', 'OAuth'],
+            impact: '🚀 Handles high-volume automation workflows efficiently',
+            links: ''
+        },
+        {
+            title: 'AI-Powered Content Generator',
+            screenshot: 'https://assets-global.website-files.com/6344c9cef89d6f2270a38908/65b9d1c061f3d6e9bc0c17d5_AI-Content-Generator.webp',
+            description: 'React SPA with OpenAI GPT-4 integration, Python Flask API, vector embeddings, real-time streaming responses.',
+            highlights: [
+                'GPT-4 integration for intelligent content generation',
+                'Vector database (Pinecone) for semantic search',
+                'Real-time streaming with WebSockets',
+                'React with TypeScript for type-safe UI',
+                'Flask REST API with rate limiting & caching'
+            ],
+            tags: ['React', 'Python', 'OpenAI', 'Flask', 'TypeScript', 'AI/ML'],
+            impact: '🤖 92% reduction in content creation time with AI assistance',
+            links: ''
+        },
+        {
+            title: 'Enterprise CRM System',
+            screenshot: 'https://www.zoho.com/crm/images/lp/zoho-crm-dashboard.png',
+            description: 'Angular 15 frontend, PHP Laravel API, MySQL, Redis caching, role-based access control, RESTful architecture.',
+            highlights: [
+                'Modular Angular architecture with lazy loading',
+                'Laravel 10 backend with repository pattern',
+                'Complex relational database design',
+                'Real-time notifications via Laravel Echo',
+                'Advanced reporting with Chart.js'
+            ],
+            tags: ['Angular', 'PHP', 'Laravel', 'MySQL', 'Redis', 'WebSockets'],
+            impact: '📊 Improved sales pipeline visibility by 78% for 500+ users',
+            links: ''
+        },
+        {
+            title: 'SaaS Analytics Engine',
+            screenshot: 'https://www.geckoboard.com/uploads/SaaS-dashboard-example.png',
+            description: 'Python microservices, RESTful APIs, Redis caching, MongoDB aggregation, real-time dashboards.',
+            highlights: [
+                'Microservices architecture using Python',
+                'RESTful APIs for data integration',
+                'Caching with Redis for performance',
+                'MongoDB for data aggregation',
+                'Real-time analytics dashboards'
+            ],
+            tags: ['Python', 'RESTful APIs', 'Redis', 'MongoDB'],
+            impact: '🎯 Provides real-time insights and analytics',
+            links: ''
+        },
+        {
+            title: 'Machine Learning Recommendation Engine',
+            screenshot: 'https://miro.medium.com/v2/resize:fit:1400/1*_HyRJhyUVKXUW8w8xN7mPQ.png',
+            description: 'Python/Django backend with TensorFlow, collaborative filtering, React dashboard, PostgreSQL, Docker deployment.',
+            highlights: [
+                'TensorFlow-based recommendation algorithms',
+                'Collaborative filtering with matrix factorization',
+                'A/B testing framework integration',
+                'Real-time model inference via REST API',
+                'React admin panel for model monitoring'
+            ],
+            tags: ['Python', 'TensorFlow', 'Django', 'React', 'ML', 'Docker'],
+            impact: '🎯 Increased user engagement by 65% with personalized recommendations',
+            links: ''
+        },
+        {
+            title: 'E-Commerce Platform with Payment Gateway',
+            screenshot: 'https://cdn.shopify.com/s/files/1/0070/7032/files/how-to-start-an-online-store.png',
+            description: 'React + Redux frontend, PHP Symfony backend, Stripe integration, inventory management, AWS S3, ElasticSearch.',
+            highlights: [
+                'Redux for complex state management',
+                'Symfony 6 with API Platform',
+                'Stripe payment processing & webhooks',
+                'ElasticSearch for product search',
+                'AWS S3 for media storage'
+            ],
+            tags: ['React', 'Redux', 'PHP', 'Symfony', 'Stripe', 'AWS', 'ElasticSearch'],
+            impact: '💳 Processed $2M+ in transactions with 99.9% uptime',
+            links: ''
+        },
+        {
+            title: 'Real-Time Chat Application',
+            screenshot: 'https://www.cometchat.com/blog/content/images/2023/05/real-time-chat-application.png',
+            description: 'Angular frontend with RxJS, Node.js + Socket.io backend, MongoDB, JWT authentication, message encryption.',
+            highlights: [
+                'WebSocket real-time communication',
+                'End-to-end message encryption',
+                'RxJS for reactive programming',
+                'Online presence tracking',
+                'File sharing with image previews'
+            ],
+            tags: ['Angular', 'Node.js', 'Socket.io', 'MongoDB', 'RxJS', 'WebSockets'],
+            impact: '💬 Supports 10K+ concurrent users with sub-second latency',
+            links: ''
+        },
+        {
+            title: 'Outreach Automation Tool',
+            screenshot: 'https://www.lemlist.com/wp-content/uploads/2024/09/657c7c1a7e1a5ca9f9c07737_FH-ezoxZ2SvsPaDJy7UKt_U9yrckrlKO6UZckRwj4N4OzKYFQdAwXLsmMQ7_Q3VvwZo2G0tVUtN1W5zBOGb_LgeD6f_5yPlS5SjKUdOJWl31o-dSX35k7RzWjRUzPe98mvGl_XEKm_RJo3fppJ8IMhY.png',
+            description: 'Webhook integrations, workflow scheduling, rate limiting, user analytics, RabbitMQ messaging.',
+            highlights: [
+                'Webhook integrations for third-party services',
+                'Workflow scheduling and automation',
+                'Rate limiting for safety',
+                'User analytics tracking',
+                'Messaging with RabbitMQ'
+            ],
+            tags: ['Webhooks', 'Scheduling', 'RabbitMQ', 'Analytics'],
+            impact: '⚡ Automates outreach with advanced features',
+            links: ''
+        },
+        {
+            title: 'API Gateway & Microservices Platform',
+            screenshot: 'https://www.nginx.com/wp-content/uploads/2021/11/API-Gateway-Microservices-Architectur.svg',
+            description: 'Python FastAPI gateway, Docker containerization, Kubernetes orchestration, OAuth2 security, GraphQL federation.',
+            highlights: [
+                'FastAPI for high-performance APIs',
+                'Service mesh with Kong',
+                'GraphQL federation layer',
+                'Docker & Kubernetes deployment',
+                'OAuth2 + JWT authentication'
+            ],
+            tags: ['Python', 'FastAPI', 'Docker', 'Kubernetes', 'GraphQL', 'Microservices'],
+            impact: '🔧 Reduced API latency by 60% serving 1M+ requests/day',
+            links: ''
+        }
+    ];
+
+    // Render projects from JavaScript data
+    function renderProjects() {
+        const grid = document.getElementById('projectsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = projectData.map((project, index) => {
+            // Determine card size (make every 3rd and 6th card larger)
+            const size = (index === 0 || index === 4) ? 'large' : 'medium';
+
+            return `
+                <div class="project-card ${size}">
+                    <div class="project-content">
+                        <img src="${project.screenshot}" alt="${project.title}" class="project-screenshot" loading="lazy">
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <div class="project-tags">
+                            ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                        </div>
+                        <p class="project-impact">${project.impact}</p>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Render projects when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderProjects);
+    } else {
+        renderProjects();
+    }
+    </script>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title reveal">Work Experience & Education</h2>
+            <p class="section-subtitle reveal">Delivering value through progressive roles</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Full Stack Developer - Automation Platform</h3>
+                        <p class="timeline-company">Connect360 (Remote, US)</p>
+                        <p class="timeline-period">2023 – Present</p>
+                        <ul class="timeline-achievements">
+                            <li>Designed and built scalable backend architecture for automation platform handling high-volume task processing</li>
+                            <li>Developed RESTful APIs with proper rate limiting, authentication, and security protocols protecting sensitive data</li>
+                            <li>Implemented queue-based task processing using Redis for efficient, reliable workflow automation</li>
+                            <li>Created intuitive React dashboards for campaign management, user administration, and real-time analytics</li>
+                            <li>Built secure authentication systems including OAuth, JWT, and multi-factor authentication protocols</li>
+                            <li>Set up cloud infrastructure and CI/CD pipelines on AWS enabling rapid, reliable deployments</li>
+                            <li>Developed automation workflows with sophisticated scheduling, rate limiting, and safety mechanisms</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="timeline-tech-tag">Node.js</span>
+                            <span class="timeline-tech-tag">React</span>
+                            <span class="timeline-tech-tag">Redis</span>
+                            <span class="timeline-tech-tag">AWS</span>
+                            <span class="timeline-tech-tag">OAuth</span>
+                            <span class="timeline-tech-tag">JWT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Full Stack Web Developer</h3>
+                        <p class="timeline-company">Technoverse (Gujrat, Pakistan)</p>
+                        <p class="timeline-period">2021 – 2023</p>
+                        <ul class="timeline-achievements">
+                            <li>Built full-stack web applications using Node.js/Python backend with React frontend interfaces</li>
+                            <li>Designed and consumed RESTful APIs integrating third-party services and webhooks</li>
+                            <li>Implemented message queuing systems (Redis, RabbitMQ) for asynchronous task processing</li>
+                            <li>Optimized database queries and designed efficient schemas for PostgreSQL and MongoDB</li>
+                            <li>Deployed applications to AWS/GCP with automated CI/CD pipelines and monitoring</li>
+                            <li>Built user authentication and account management systems with security best practices</li>
+                            <li>Developed SaaS applications with subscription management and analytics dashboards</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="timeline-tech-tag">Node.js</span>
+                            <span class="timeline-tech-tag">Python</span>
+                            <span class="timeline-tech-tag">React</span>
+                            <span class="timeline-tech-tag">Redis</span>
+                            <span class="timeline-tech-tag">RabbitMQ</span>
+                            <span class="timeline-tech-tag">PostgreSQL</span>
+                            <span class="timeline-tech-tag">MongoDB</span>
+                            <span class="timeline-tech-tag">AWS</span>
+                            <span class="timeline-tech-tag">GCP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Master of Science in Computer Science</h3>
+                        <p class="timeline-company">Ulster University, Birmingham, UK</p>
+                        <p class="timeline-period">2024 – 2025</p>
+                        <ul class="timeline-achievements">
+                            <li>Pursuing advanced studies in Computer Science</li>
+                        </ul>
+                        <div class="timeline-tech">
+                            <span class="timeline-tech-tag">Computer Science</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Constellation -->
+    <section id="tech">
+        <div class="container">
+            <h2 class="section-title reveal">Tech Stack</h2>
+            <p class="section-subtitle reveal">Interactive skill constellation - hover to explore connections</p>
+            <div class="constellation-container reveal">
+                <canvas id="skillCanvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Grid (Fallback) -->
+    <section id="tech-grid" style="display: none;">
+        <div class="container">
+            <h2 class="section-title reveal">Tech Stack</h2>
+            <p class="section-subtitle reveal">Modern technologies I work with</p>
+            <div class="tech-grid reveal">
+                <div class="tech-category">
+                    <h3>Languages & Frameworks</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-icon">🟩</div>
+                            <div class="tech-name">Node.js</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🐍</div>
+                            <div class="tech-name">Python</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">⚛️</div>
+                            <div class="tech-name">React</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">📜</div>
+                            <div class="tech-name">JavaScript</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>Databases & APIs</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-icon">🗄️</div>
+                            <div class="tech-name">PostgreSQL</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🍃</div>
+                            <div class="tech-name">MongoDB</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🔌</div>
+                            <div class="tech-name">APIs</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🌐</div>
+                            <div class="tech-name">Webhooks</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>Tools & Others</h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-icon">☁️</div>
+                            <div class="tech-name">AWS</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🔴</div>
+                            <div class="tech-name">Redis</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🐰</div>
+                            <div class="tech-name">RabbitMQ</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🔐</div>
+                            <div class="tech-name">Authentication</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">🤖</div>
+                            <div class="tech-name">Web Automation</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">📈</div>
+                            <div class="tech-name">SaaS</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">⚙️</div>
+                            <div class="tech-name">DevOps</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-icon">📊</div>
+                            <div class="tech-name">Scalability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">What People Say</h2>
+            <div class="testimonials-carousel reveal">
+                <div class="testimonials-track">
+                    <div class="testimonials-wrapper" id="testimonialsWrapper">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">"Syed consistently delivers high-quality, production-ready code with meticulous attention to detail. His work has directly improved our platform's performance and user satisfaction."</p>
+                                <p class="testimonial-author">Sarah Chen</p>
+                                <p class="testimonial-role">Product Manager • Tech Corp</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">"His optimization work alone saved us thousands in infrastructure costs while dramatically improving response times. A true technical leader."</p>
+                                <p class="testimonial-author">James Wilson</p>
+                                <p class="testimonial-role">Tech Lead • Innovation Labs</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">"Beyond technical skills, Syed is an excellent communicator and team player. He elevates everyone around him through knowledge sharing and mentorship."</p>
+                                <p class="testimonial-author">Emma Rodriguez</p>
+                                <p class="testimonial-role">Senior Engineer • Digital Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" id="prevBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button class="carousel-btn next" id="nextBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-content reveal">
+                <h2 class="contact-title">Let's Build Something Amazing</h2>
+                <p style="font-size: 1.25rem; color: var(--text-secondary); line-height: 1.8;">I'm currently available for new opportunities. Let's discuss how I can contribute to your team with my expertise in full stack development.</p>
+                <div class="contact-links">
+                    <a href="mailto:taqi0413@gmail.com" class="contact-link" target="_blank" rel="noopener noreferrer">📧 Email</a>
+                    <a href="tel:+447555861851" class="contact-link">📞 Phone</a>
+                    <a href="https://www.linkedin.com/in/syed-muhammad-taqi-a26081352" class="contact-link" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Syed Muhammad Taqi. Crafting the future of web, one pixel at a time.</p>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <img id="modalScreenshot" class="modal-screenshot" src="" alt="Project Screenshot"> <!-- Will be set dynamically -->
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-section">
+                <h3>Key Highlights</h3>
+                <ul class="modal-highlights" id="modalHighlights"></ul>
+            </div>
+            <div class="project-tags" id="modalTags"></div>
+            <div class="modal-impact">
+                <p class="modal-impact-text" id="modalImpact"></p>
+            </div>
+            <div class="modal-section">
+                <h3>Live Demo / Repository</h3>
+                <p id="modalLinks"></p> <!-- Added for links -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+        </svg>
+    </button>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let followerX = 0;
+        let followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            cursorFollower.style.left = followerX + 'px';
+            cursorFollower.style.top = followerY + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        if (window.innerWidth > 768) { // Disable custom cursor on mobile
+            animateCursor();
+        }
+
+        // Cursor hover effect
+        const hoverElements = document.querySelectorAll('a, button, .project-card, .stat-card, .tech-item, .skill-node, .carousel-btn, .carousel-dot');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Animated Background Particles - Optimized
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Timeline animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const animateTimeline = () => {
+            timelineItems.forEach((item, index) => {
+                const itemTop = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (itemTop < windowHeight - 100) {
+                    setTimeout(() => {
+                        item.classList.add('animate');
+                    }, index * 200);
+                }
+            });
+        };
+        window.addEventListener('scroll', animateTimeline);
+        animateTimeline();
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 3D tilt effect for cards - Optimized for performance
+        const cards = document.querySelectorAll('.stat-card, .project-card, .about-content, .testimonial-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Skill Constellation with Canvas
+        const canvas = document.getElementById('skillCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const container = canvas.parentElement;
+
+            function resizeCanvas() {
+                canvas.width = container.offsetWidth;
+                canvas.height = container.offsetHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const skills = [
+                { name: 'Node.js', x: 0, y: 0, connections: ['React', 'APIs', 'Webhooks', 'Redis', 'RabbitMQ', 'PostgreSQL', 'MongoDB'] },
+                { name: 'Python', x: 0, y: 0, connections: ['APIs', 'Web Automation', 'SaaS'] },
+                { name: 'React', x: 0, y: 0, connections: ['Node.js', 'JavaScript', 'APIs'] },
+                { name: 'JavaScript', x: 0, y: 0, connections: ['React', 'Node.js'] },
+                { name: 'PostgreSQL', x: 0, y: 0, connections: ['Node.js', 'DevOps'] },
+                { name: 'MongoDB', x: 0, y: 0, connections: ['Node.js', 'DevOps'] },
+                { name: 'APIs', x: 0, y: 0, connections: ['Node.js', 'Python', 'React', 'Webhooks'] },
+                { name: 'Webhooks', x: 0, y: 0, connections: ['Node.js', 'APIs'] },
+                { name: 'AWS', x: 0, y: 0, connections: ['DevOps', 'Scalability'] },
+                { name: 'Redis', x: 0, y: 0, connections: ['Node.js', 'RabbitMQ'] },
+                { name: 'RabbitMQ', x: 0, y: 0, connections: ['Node.js', 'Redis'] },
+                { name: 'Authentication', x: 0, y: 0, connections: ['Node.js', 'SaaS'] },
+                { name: 'Web Automation', x: 0, y: 0, connections: ['Python'] },
+                { name: 'SaaS', x: 0, y: 0, connections: ['Python', 'Authentication'] },
+                { name: 'DevOps', x: 0, y: 0, connections: ['AWS', 'PostgreSQL', 'MongoDB', 'Scalability'] },
+                { name: 'Scalability', x: 0, y: 0, connections: ['AWS', 'DevOps'] }
+            ];
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) * 0.35;
+
+            skills.forEach((skill, i) => {
+                const angle = (i / skills.length) * Math.PI * 2;
+                skill.x = centerX + Math.cos(angle) * radius + (Math.random() - 0.5) * 50;
+                skill.y = centerY + Math.sin(angle) * radius + (Math.random() - 0.5) * 50;
+                skill.vx = 0;
+                skill.vy = 0;
+            });
+
+            let hoveredSkill = null;
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+
+                hoveredSkill = null;
+                skills.forEach(skill => {
+                    const dx = mouseX - skill.x;
+                    const dy = mouseY - skill.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 40) {
+                        hoveredSkill = skill;
+                    }
+                });
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw connections
+                skills.forEach(skill => {
+                    skill.connections.forEach(connName => {
+                        const connSkill = skills.find(s => s.name === connName);
+                        if (connSkill) {
+                            const isHighlighted = hoveredSkill && 
+                                (hoveredSkill.name === skill.name || 
+                                 hoveredSkill.name === connSkill.name ||
+                                 hoveredSkill.connections.includes(skill.name) ||
+                                 hoveredSkill.connections.includes(connSkill.name));
+
+                            ctx.beginPath();
+                            ctx.moveTo(skill.x, skill.y);
+                            ctx.lineTo(connSkill.x, connSkill.y);
+                            ctx.strokeStyle = isHighlighted ? 
+                                'rgba(0, 212, 255, 0.6)' : 
+                                'rgba(255, 255, 255, 0.1)';
+                            ctx.lineWidth = isHighlighted ? 2 : 1;
+                            ctx.stroke();
+                        }
+                    });
+                });
+
+                // Draw nodes
+                skills.forEach(skill => {
+                    const isHovered = hoveredSkill && hoveredSkill.name === skill.name;
+                    const isConnected = hoveredSkill && 
+                        (hoveredSkill.connections.includes(skill.name) || 
+                         skill.connections.includes(hoveredSkill.name));
+
+                    // Node circle
+                    ctx.beginPath();
+                    ctx.arc(skill.x, skill.y, isHovered ? 8 : 5, 0, Math.PI * 2);
+                    ctx.fillStyle = isHovered ? '#ff006e' : 
+                                    isConnected ? '#00d4ff' : 
+                                    'rgba(255, 255, 255, 0.8)';
+                    ctx.fill();
+
+                    if (isHovered) {
+                        ctx.shadowBlur = 20;
+                        ctx.shadowColor = '#ff006e';
+                        ctx.beginPath();
+                        ctx.arc(skill.x, skill.y, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+
+                    // Label
+                    ctx.font = isHovered ? 'bold 14px sans-serif' : '12px sans-serif';
+                    ctx.fillStyle = isHovered || isConnected ? '#ffffff' : 'rgba(255, 255, 255, 0.7)';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(skill.name, skill.x, skill.y - 15);
+                });
+
+                // Physics simulation - Optimized
+                skills.forEach((skill, i) => {
+                    const dx = centerX - skill.x;
+                    const dy = centerY - skill.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    skill.vx += (dx / dist) * 0.01;
+                    skill.vy += (dy / dist) * 0.01;
+
+                    skills.forEach((other, j) => {
+                        if (i !== j) {
+                            const dx = skill.x - other.x;
+                            const dy = skill.y - other.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 100) {
+                                skill.vx += (dx / dist) * 0.5;
+                                skill.vy += (dy / dist) * 0.5;
+                            }
+                        }
+                    });
+
+                    skill.vx *= 0.95;
+                    skill.vy *= 0.95;
+                    skill.x += skill.vx;
+                    skill.y += skill.vy;
+
+                    const padding = 50;
+                    if (skill.x < padding) skill.x = padding;
+                    if (skill.x > canvas.width - padding) skill.x = canvas.width - padding;
+                    if (skill.y < padding) skill.y = padding;
+                    if (skill.y > canvas.height - padding) skill.y = canvas.height - padding;
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animate();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            observer.observe(canvas);
+        } else {
+            document.getElementById('tech-grid').style.display = 'block'; // Fallback if canvas fails
+        }
+
+        // Testimonials Carousel
+        const testimonialsWrapper = document.getElementById('testimonialsWrapper');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicatorsContainer = document.getElementById('carouselIndicators');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        let currentSlide = 0;
+        const totalSlides = testimonialSlides.length;
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('carousel-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(dot);
+        }
+
+        function updateCarousel() {
+            testimonialsWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        setInterval(nextSlide, 5000);
+
+        // Project Modal - Enhanced with screenshots and links
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        // const projectData = [
+        //     {
+        //         title: 'B2B Automation Platform',
+        //         screenshot: 'https://lh3.googleusercontent.com/fveBlt_3ohB5AnwuIfyTylzJk39JSXdAWYjqXSmrlJOvxln7WfuSJed9eEOP3BAlYcHT2gpXDBLt-Fm-Tiu7hCLk-T72izyR9Fcxf4qTjFn-72lgtC4PtE9V_SN4OMwoef3DnAEwUuzZXqjMMSvgiro',
+        //         description: 'Node.js backend with queue processing, React dashboard, PostgreSQL, AWS deployment, OAuth authentication.',
+        //         highlights: [
+        //             'Scalable backend architecture for high-volume task processing',
+        //             'RESTful APIs with rate limiting and security protocols',
+        //             'Queue-based processing using Redis',
+        //             'Intuitive React dashboards for management and analytics',
+        //             'Secure authentication with OAuth'
+        //         ],
+        //         tags: ['Node.js', 'React', 'PostgreSQL', 'AWS', 'OAuth'],
+        //         impact: '🚀 Handles high-volume automation workflows efficiently',
+        //         links: '' // No specific links provided
+        //     },
+        //     {
+        //         title: 'SaaS Analytics Engine',
+        //         screenshot: 'https://www.geckoboard.com/uploads/SaaS-dashboard-example.png',
+        //         description: 'Python microservices, RESTful APIs, Redis caching, MongoDB aggregation, real-time dashboards.',
+        //         highlights: [
+        //             'Microservices architecture using Python',
+        //             'RESTful APIs for data integration',
+        //             'Caching with Redis for performance',
+        //             'MongoDB for data aggregation',
+        //             'Real-time analytics dashboards'
+        //         ],
+        //         tags: ['Python', 'RESTful APIs', 'Redis', 'MongoDB'],
+        //         impact: '🎯 Provides real-time insights and analytics',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'Outreach Automation Tool',
+        //         screenshot: 'https://www.lemlist.com/wp-content/uploads/2024/09/657c7c1a7e1a5ca9f9c07737_FH-ezoxZ2SvsPaDJy7UKt_U9yrckrlKO6UZckRwj4N4OzKYFQdAwXLsmMQ7_Q3VvwZo2G0tVUtN1W5zBOGb_LgeD6f_5yPlS5SjKUdOJWl31o-dSX35k7RzWjRUzPe98mvGl_XEKm_RJo3fppJ8IMhY.png',
+        //         description: 'Webhook integrations, workflow scheduling, rate limiting, user analytics, RabbitMQ messaging.',
+        //         highlights: [
+        //             'Webhook integrations for third-party services',
+        //             'Workflow scheduling and automation',
+        //             'Rate limiting for safety',
+        //             'User analytics tracking',
+        //             'Messaging with RabbitMQ'
+        //         ],
+        //         tags: ['Webhooks', 'Scheduling', 'RabbitMQ', 'Analytics'],
+        //         impact: '⚡ Automates outreach with advanced features',
+        //         links: ''
+        //     }
+        // ];
+
+        // const projectData = [
+        //     {
+        //         title: 'B2B Automation Platform',
+        //         screenshot: 'https://lh3.googleusercontent.com/fveBlt_3ohB5AnwuIfyTylzJk39JSXdAWYjqXSmrlJOvxln7WfuSJed9eEOP3BAlYcHT2gpXDBLt-Fm-Tiu7hCLk-T72izyR9Fcxf4qTjFn-72lgtC4PtE9V_SN4OMwoef3DnAEwUuzZXqjMMSvgiro',
+        //         description: 'Node.js backend with queue processing, React dashboard, PostgreSQL, AWS deployment, OAuth authentication.',
+        //         highlights: [
+        //             'Scalable backend architecture for high-volume task processing',
+        //             'RESTful APIs with rate limiting and security protocols',
+        //             'Queue-based processing using Redis',
+        //             'Intuitive React dashboards for management and analytics',
+        //             'Secure authentication with OAuth'
+        //         ],
+        //         tags: ['Node.js', 'React', 'PostgreSQL', 'AWS', 'OAuth'],
+        //         impact: '🚀 Handles high-volume automation workflows efficiently',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'AI-Powered Content Generator',
+        //         screenshot: 'https://assets-global.website-files.com/6344c9cef89d6f2270a38908/65b9d1c061f3d6e9bc0c17d5_AI-Content-Generator.webp',
+        //         description: 'React SPA with OpenAI GPT-4 integration, Python Flask API, vector embeddings, real-time streaming responses.',
+        //         highlights: [
+        //             'GPT-4 integration for intelligent content generation',
+        //             'Vector database (Pinecone) for semantic search',
+        //             'Real-time streaming with WebSockets',
+        //             'React with TypeScript for type-safe UI',
+        //             'Flask REST API with rate limiting & caching'
+        //         ],
+        //         tags: ['React', 'Python', 'OpenAI', 'Flask', 'TypeScript', 'AI/ML'],
+        //         impact: '🤖 92% reduction in content creation time with AI assistance',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'Enterprise CRM System',
+        //         screenshot: 'https://www.zoho.com/crm/images/lp/zoho-crm-dashboard.png',
+        //         description: 'Angular 15 frontend, PHP Laravel API, MySQL, Redis caching, role-based access control, RESTful architecture.',
+        //         highlights: [
+        //             'Modular Angular architecture with lazy loading',
+        //             'Laravel 10 backend with repository pattern',
+        //             'Complex relational database design',
+        //             'Real-time notifications via Laravel Echo',
+        //             'Advanced reporting with Chart.js'
+        //         ],
+        //         tags: ['Angular', 'PHP', 'Laravel', 'MySQL', 'Redis', 'WebSockets'],
+        //         impact: '📊 Improved sales pipeline visibility by 78% for 500+ users',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'SaaS Analytics Engine',
+        //         screenshot: 'https://www.geckoboard.com/uploads/SaaS-dashboard-example.png',
+        //         description: 'Python microservices, RESTful APIs, Redis caching, MongoDB aggregation, real-time dashboards.',
+        //         highlights: [
+        //             'Microservices architecture using Python',
+        //             'RESTful APIs for data integration',
+        //             'Caching with Redis for performance',
+        //             'MongoDB for data aggregation',
+        //             'Real-time analytics dashboards'
+        //         ],
+        //         tags: ['Python', 'RESTful APIs', 'Redis', 'MongoDB'],
+        //         impact: '🎯 Provides real-time insights and analytics',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'Machine Learning Recommendation Engine',
+        //         screenshot: 'https://miro.medium.com/v2/resize:fit:1400/1*_HyRJhyUVKXUW8w8xN7mPQ.png',
+        //         description: 'Python/Django backend with TensorFlow, collaborative filtering, React dashboard, PostgreSQL, Docker deployment.',
+        //         highlights: [
+        //             'TensorFlow-based recommendation algorithms',
+        //             'Collaborative filtering with matrix factorization',
+        //             'A/B testing framework integration',
+        //             'Real-time model inference via REST API',
+        //             'React admin panel for model monitoring'
+        //         ],
+        //         tags: ['Python', 'TensorFlow', 'Django', 'React', 'ML', 'Docker'],
+        //         impact: '🎯 Increased user engagement by 65% with personalized recommendations',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'E-Commerce Platform with Payment Gateway',
+        //         screenshot: 'https://cdn.shopify.com/s/files/1/0070/7032/files/how-to-start-an-online-store.png',
+        //         description: 'React + Redux frontend, PHP Symfony backend, Stripe integration, inventory management, AWS S3, ElasticSearch.',
+        //         highlights: [
+        //             'Redux for complex state management',
+        //             'Symfony 6 with API Platform',
+        //             'Stripe payment processing & webhooks',
+        //             'ElasticSearch for product search',
+        //             'AWS S3 for media storage'
+        //         ],
+        //         tags: ['React', 'Redux', 'PHP', 'Symfony', 'Stripe', 'AWS', 'ElasticSearch'],
+        //         impact: '💳 Processed $2M+ in transactions with 99.9% uptime',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'Real-Time Chat Application',
+        //         screenshot: 'https://www.cometchat.com/blog/content/images/2023/05/real-time-chat-application.png',
+        //         description: 'Angular frontend with RxJS, Node.js + Socket.io backend, MongoDB, JWT authentication, message encryption.',
+        //         highlights: [
+        //             'WebSocket real-time communication',
+        //             'End-to-end message encryption',
+        //             'RxJS for reactive programming',
+        //             'Online presence tracking',
+        //             'File sharing with image previews'
+        //         ],
+        //         tags: ['Angular', 'Node.js', 'Socket.io', 'MongoDB', 'RxJS', 'WebSockets'],
+        //         impact: '💬 Supports 10K+ concurrent users with sub-second latency',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'Outreach Automation Tool',
+        //         screenshot: 'https://www.lemlist.com/wp-content/uploads/2024/09/657c7c1a7e1a5ca9f9c07737_FH-ezoxZ2SvsPaDJy7UKt_U9yrckrlKO6UZckRwj4N4OzKYFQdAwXLsmMQ7_Q3VvwZo2G0tVUtN1W5zBOGb_LgeD6f_5yPlS5SjKUdOJWl31o-dSX35k7RzWjRUzPe98mvGl_XEKm_RJo3fppJ8IMhY.png',
+        //         description: 'Webhook integrations, workflow scheduling, rate limiting, user analytics, RabbitMQ messaging.',
+        //         highlights: [
+        //             'Webhook integrations for third-party services',
+        //             'Workflow scheduling and automation',
+        //             'Rate limiting for safety',
+        //             'User analytics tracking',
+        //             'Messaging with RabbitMQ'
+        //         ],
+        //         tags: ['Webhooks', 'Scheduling', 'RabbitMQ', 'Analytics'],
+        //         impact: '⚡ Automates outreach with advanced features',
+        //         links: ''
+        //     },
+        //     {
+        //         title: 'API Gateway & Microservices Platform',
+        //         screenshot: 'https://www.nginx.com/wp-content/uploads/2021/11/API-Gateway-Microservices-Architectur.svg',
+        //         description: 'Python FastAPI gateway, Docker containerization, Kubernetes orchestration, OAuth2 security, GraphQL federation.',
+        //         highlights: [
+        //             'FastAPI for high-performance APIs',
+        //             'Service mesh with Kong',
+        //             'GraphQL federation layer',
+        //             'Docker & Kubernetes deployment',
+        //             'OAuth2 + JWT authentication'
+        //         ],
+        //         tags: ['Python', 'FastAPI', 'Docker', 'Kubernetes', 'GraphQL', 'Microservices'],
+        //         impact: '🔧 Reduced API latency by 60% serving 1M+ requests/day',
+        //         links: ''
+        //     }
+        // ];
+
+        projectCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                const data = projectData[index];
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalScreenshot').src = data.screenshot;
+                document.getElementById('modalScreenshot').alt = data.title + ' Screenshot';
+                document.getElementById('modalDescription').textContent = data.description;
+                
+                const highlightsList = document.getElementById('modalHighlights');
+                highlightsList.innerHTML = '';
+                data.highlights.forEach(highlight => {
+                    const li = document.createElement('li');
+                    li.textContent = highlight;
+                    highlightsList.appendChild(li);
+                });
+                
+                const tagsContainer = document.getElementById('modalTags');
+                tagsContainer.innerHTML = '';
+                data.tags.forEach(tag => {
+                    const span = document.createElement('span');
+                    span.className = 'project-tag';
+                    span.textContent = tag;
+                    tagsContainer.appendChild(span);
+                });
+                
+                document.getElementById('modalImpact').textContent = data.impact;
+                document.getElementById('modalLinks').innerHTML = data.links;
+                
+                projectModal.classList.add('active');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            projectModal.classList.remove('active');
+        });
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                projectModal.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                projectModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
